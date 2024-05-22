@@ -7,9 +7,11 @@
   - Once CI passes, decide on a new version, say `0.6.42`. Make changes to the following 3 places to match the selected version:
      - `src/osqp/codegen/files_to_generate/setup.py`, Line 77
      - `src/osqp/interface.py`, Line 2
-     -  `src/osqppurepy/_osqp.py`, Line 333
+     - `src/osqppurepy/_osqp.py`, Line 333
 
     These files/line numbers are also obtainable using something like `grep -r 0.6.41` (if `0.6.41` is the current version, for example). It's possible to use `bumpversion` or a similar library to handle all these cases automatically, but it's absolutely not worth introducing a new dependency at this point, since `v0.6.x` releases are anticipated to be rare.
 
-  - Tag the version as `v0.6.42` (if `0.6.42` is the current version). Notice the `v` appended to the version number. The presence of the tag is what triggers the CI to initiate a new release on PyPI.
+  - Send a PR towards the `v0.6.x` branch. Merge if CI passes.
+
+  - Tag the merge commit on the `v0.6.x` branch with the version tag (`git tag v0.6.42` if `0.6.42` is the current version, say). Notice the `v` appended to the version number in the tag. The presence of the tag is what triggers the CI to initiate a new release on PyPI.
  
