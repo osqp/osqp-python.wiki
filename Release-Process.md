@@ -13,5 +13,5 @@
 
   - Send a PR towards the `v0.6.x` branch. Merge if CI passes.
 
-  - Tag the merge commit on the `v0.6.x` branch with the version tag (`git tag v0.6.42` if `0.6.42` is the current version, say). Notice the `v` appended to the version number in the tag. The presence of the tag is what triggers the CI to initiate a new release on PyPI.
+  - Tag the merge commit on the `v0.6.x` branch with the version tag (`git tag v0.6.42` if `0.6.42` is the current version, for example). Notice the `v` prepended to the version number in the tag. The presence of the tag is what triggers the CI to initiate a new release on PyPI.
  
