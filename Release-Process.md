@@ -3,7 +3,7 @@
 - Releases for `OSQP 0.6.x` should be made from the `v0.6.x` branch. The general process is:
   - `git checkout v0.6.x`
   - Branch out of the `v0.6.x` branch, make any desired changes.
-  - Push to Github. Ensure that CI (triggered on all pushes/PRs) passes on all platforms. Ubuntu/Windows/Macos-Silicon/Macos-Intel are handled in `.github/workflows/build.yml`, `aarch64` is handled in `.github/workflows/build_aarch64.yml`).
+  - Push to Github. Ensure that the CI (triggered on all pushes/PRs) passes on all platforms. Ubuntu/Windows/Macos-Silicon/Macos-Intel are handled in `.github/workflows/build.yml`, `aarch64` is handled in `.github/workflows/build_aarch64.yml`).
   - Once CI passes, decide on a new version, say `0.6.42`. Make changes to the following 3 places to match the selected version:
      - `src/osqp/codegen/files_to_generate/setup.py`, Line 77
      - `src/osqp/interface.py`, Line 2
