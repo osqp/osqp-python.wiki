@@ -9,7 +9,7 @@
      - `src/osqp/interface.py`, Line 2
      - `src/osqppurepy/_osqp.py`, Line 333
 
-    These files/line numbers are also obtainable using something like `grep -r 0.6.41` (if `0.6.41` is the current version, for example). It's possible to use `bumpversion` or a similar library to handle all these cases automatically, but it's absolutely not worth introducing a new dependency at this point, since `v0.6.x` releases are anticipated to be rare.
+    These files/line numbers are also obtainable using something like `grep -r 0.6.41` (if `0.6.41` is the current version, for example). While it's possible to use `bumpversion` or a similar library to handle all these cases automatically, it's absolutely not worth introducing a new dependency for the `v0.6.x` releases at this point. `v0.6.x` releases are anticipated to be rare anyway.
 
   - Send a PR towards the `v0.6.x` branch. Merge if CI passes.
 
