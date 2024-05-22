@@ -11,7 +11,7 @@
 
     These files/line numbers are also obtainable using something like `grep -r 0.6.41` (if `0.6.41` is the current version, for example). While it's possible to use `bumpversion` or a similar library to handle all these cases automatically, it's absolutely not worth introducing a new dependency for the `v0.6.x` releases at this point. `v0.6.x` releases are anticipated to be rare anyway.
 
-  - Send a PR towards the `v0.6.x` branch. Merge if CI passes.
+  - Commit, and send a PR towards the `v0.6.x` branch. Merge if CI passes.
 
   - Tag the merge commit on the `v0.6.x` branch with the version tag (`git tag v0.6.42` if `0.6.42` is the current version, for example). **Notice the `v` prepended to the version number in the tag.** 
 
