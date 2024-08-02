@@ -5,7 +5,7 @@ The procedure has been tested out on Linux. The process should be identical on M
 1. Create a dedicated `conda` environment to build `osqp`. The `osqp-python` CI uses several python versions, but here we'll use python 3.9. Checkout and `cd` into the code.
 
 ```
-conda create --name osqp-python-build python=3.9 pip`
+conda create --name osqp-python-build python=3.9 pip
 conda activate osqp-python-build
 
 git clone https://github.com/osqp/osqp-python.git
