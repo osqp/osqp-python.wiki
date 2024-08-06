@@ -12,7 +12,7 @@ git clone https://github.com/osqp/osqp-python.git
 cd osqp-python
 ```
 
-### Build wheels for `osqp` `builtin` backend
+### Build wheels for `builtin` backend
 ```
 python -m pip wheel . --no-deps --wheel-dir dist
 ```
@@ -29,9 +29,10 @@ python -c "from osqp import algebras_available; print(algebras_available())"
 ['builtin']
 ```
 
-### Build wheels for `osqp` `mkl` backend
+### Build wheels for `mkl` backend
 
-The process assumes that the `mkl` development library has been installed, and environment variables set so that the build process can discover these libraries (in particular, you will likely need to set `MKL_ROOT`, which on my machine is set to `opt/intel/oneapi/mkl/latest`)
+The process assumes that the `mkl` development library has been installed, and environment variables set so that the build process can discover these libraries (in particular, you will likely need to set `MKL_ROOT`, which on my machine is set to `opt/intel/oneapi/mkl/latest`). When working on a cluster, you may want to look for a [module](https://hpc-wiki.info/hpc/Modules) that populates the necessary environment variables (on our clusters, we do a `module load intel-mkl/2024.0`, for example).
+
 ```
 python -m pip wheel backend/mkl --no-deps --wheel-dir dist
 ```
@@ -71,9 +72,9 @@ OSQP_ALGEBRA_BACKEND=builtin python -c "from osqp import default_algebra; print(
 builtin
 ```
 
-### Build wheels for `osqp` `cuda` backend
+### Build wheels for `cuda` backend
 
-This assumes you have the `cuda-toolkit` installed, and available at `/usr/local/cuda`.
+This assumes you have the `cuda-toolkit` installed, and available at `/usr/local/cuda`. When working on a cluster, you may want to look for a [module](https://hpc-wiki.info/hpc/Modules) that populates the necessary environment variables (on our clusters, we do a `module load cudatoolkit/12.5`, for example).
 ```
 python -m pip wheel backend/cuda --no-deps --wheel-dir dist
 ```
