@@ -95,7 +95,7 @@ python -c "from osqp import algebras_available; print(algebras_available())"
 
 Again, the default algebra can be overridden with the `OSQP_ALGEBRA_BACKEND` environment variable.
 
-#### Install developer dependencies and run tests
+### Install developer dependencies and run tests
 
 Finally, to test that `osqp` is installed/working correct with all available algebras, run the tests.
 ```
@@ -103,4 +103,30 @@ pip install .[dev]
 pytest
 ```
 
-The tests run across all available algebras, and the `OSQP_ALGEBRA_BACKEND` environment variable does not need to be set.
+The tests run across all available algebras. The `OSQP_ALGEBRA_BACKEND` environment variable does not need to be set, and has no effect for the tests. If the `mkl` backend is available, then the tests are run for both the `"direct"` and `"indirect"` *modes* of `mkl`.
+
+To pick exactly what algebras are tested, read on.
+
+#### Note
+
+Tests that use the `mkl` backend and the `indirect` mode are slow to run on head nodes of clusters, where cpu cores are a shared resource and thus cannot be monopolized. Tests involving the `cuda` algebra may not be possible to run on head nodes of clusters anyway (because of lack of GPUs there). Also, `codegen` tests in `osqp` require an internet connection to work properly, which compute nodes may or may not have (because the generated code gets compiled using `python+cmake`, which wants to fetch certain modules..)
+
+For these and other unforeseen scenarios, fine-tuning of test parametrization is supported using the `OSQP_TEST_ALGEBRA_INCLUDE` and `OSQP_TEST_ALGEBRA_SKIP` environment variables (both optional). These variables can take space-delimited values that include `builtin`, `mkl-direct`, `mkl-indirect`, and `cuda`. Of course, this can be combined with the `-k` pattern selection that `pytest` itself supports.
+
+For example:
+
+- Run all tests for all available algebras:
+
+  `pytest`
+
+- Run all tests, but only for the `builtin` and `mkl-direct` algebras (if available):
+
+  `OSQP_TEST_ALGEBRA_INCLUDE="builtin mkl-direct" pytest`
+
+- Run all tests, but skip the `cuda` algebra:
+
+  `OSQP_TEST_ALGEBRA_SKIP="cuda" pytest`
+
+- Run all tests, but only for the `builtin` algebra, and skip the `codegen` tests:
+
+  `OSQP_TEST_ALGEBRA_INCLUDE="builtin" pytest -k "not codegen"`
