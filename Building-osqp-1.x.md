@@ -74,7 +74,7 @@ builtin
 
 ### Build wheels for `cuda` backend
 
-This assumes you have the `cuda-toolkit` installed, and available at `/usr/local/cuda`. When working on a cluster, you may want to look for a [module](https://hpc-wiki.info/hpc/Modules) that populates the necessary environment variables (on our clusters, we do a `module load cudatoolkit/12.5`, for example).
+This assumes you have the `cuda-toolkit` installed, and available at `/usr/local/cuda`. When working on a cluster, you may want to look for a [module](https://hpc-wiki.info/hpc/Modules) that populates the necessary environment variables (on our clusters, we do a `module load cudatoolkit/12.4`, for example).
 ```
 python -m pip wheel backend/cuda --no-deps --wheel-dir dist
 ```
